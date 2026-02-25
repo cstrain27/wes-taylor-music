@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wes Taylor — Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --dark: #1a1410;
+      --warm: #c8a96e;
+      --rust: #b85c38;
+      --muted: #7a6e62;
+      --light-warm: #ede5d8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: linear-gradient(to bottom, rgba(26,20,16,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: #0e0b09;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,169,110,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 80% 80%, rgba(184,92,56,0.06) 0%, transparent 50%);
+    }
+    .hero-grain {
+      position: absolute; inset: 0; opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4.5rem, 14vw, 11rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--warm);
+    }
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeIn 1s 1.5s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--warm), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 7rem 3rem; }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #c4b9ae;
+      margin-bottom: 1.2rem;
+    }
+    .about-links { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary {
+      background: var(--warm);
+      color: var(--dark);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: #d4b87a; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(200,169,110,0.5);
+      color: var(--warm);
+    }
+    .btn-outline:hover { border-color: var(--warm); background: rgba(200,169,110,0.08); transform: translateY(-2px); }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-art {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #2a2018 0%, #1a1410 50%, #0e0b09 100%);
+      border: 1px solid rgba(200,169,110,0.15);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-art::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(200,169,110,0.12) 0%, transparent 60%);
+    }
+    .about-art-inner {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      font-weight: 900;
+      font-style: italic;
+      color: rgba(200,169,110,0.12);
+      user-select: none;
+    }
+    .about-stat-row {
+      display: flex; gap: 2rem; margin-top: 2rem;
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--warm);
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── LISTEN ── */
+    #listen {
+      background: #110e0b;
+      text-align: center;
+      padding: 7rem 3rem;
+    }
+    .listen-inner { max-width: 800px; margin: 0 auto; }
+    .spotify-card {
+      margin-top: 3rem;
+      background: #1a1410;
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .spotify-card-inner {
+      display: flex; align-items: center; gap: 2rem;
+      padding: 2.5rem 3rem;
+      position: relative; z-index: 2;
+      flex-wrap: wrap;
+    }
+    .spotify-icon-wrap {
+      width: 64px; height: 64px; flex-shrink: 0;
+      background: #1DB954;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spotify-icon { width: 34px; height: 34px; fill: #000; }
+    .spotify-card-text { flex: 1; text-align: left; min-width: 180px; }
+    .spotify-card-label {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--warm); margin-bottom: 0.3rem;
+    }
+    .spotify-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--cream);
+    }
+    .spotify-card-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .spotify-card-btn {
+      display: inline-block;
+      background: #1DB954; color: #000;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .spotify-card-btn:hover { background: #22d160; transform: scale(1.04); }
+    .spotify-bars {
+      display: flex; align-items: flex-end; gap: 4px;
+      position: absolute; right: 3rem; bottom: 0;
+      height: 40px; opacity: 0.12;
+    }
+    .spotify-bars span {
+      display: block; width: 6px; background: var(--warm);
+      border-radius: 3px 3px 0 0;
+      animation: bar 1.2s ease-in-out infinite alternate;
+    }
+    .spotify-bars span:nth-child(1) { height: 20px; animation-delay: 0s; }
+    .spotify-bars span:nth-child(2) { height: 35px; animation-delay: 0.1s; }
+    .spotify-bars span:nth-child(3) { height: 25px; animation-delay: 0.2s; }
+    .spotify-bars span:nth-child(4) { height: 38px; animation-delay: 0.15s; }
+    .spotify-bars span:nth-child(5) { height: 18px; animation-delay: 0.3s; }
+    .spotify-bars span:nth-child(6) { height: 30px; animation-delay: 0.05s; }
+    .spotify-bars span:nth-child(7) { height: 40px; animation-delay: 0.25s; }
+    .spotify-bars span:nth-child(8) { height: 22px; animation-delay: 0.18s; }
+    .spotify-bars span:nth-child(9) { height: 32px; animation-delay: 0.08s; }
+    .spotify-bars span:nth-child(10) { height: 15px; animation-delay: 0.35s; }
+    @keyframes bar {
+      from { transform: scaleY(0.5); }
+      to { transform: scaleY(1); }
+    }
+
+    /* ── WATCH ── */
+    #watch {
+      background: var(--dark);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 3rem;
+    }
+    .yt-main-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .yt-card {
+      display: block;
+      text-decoration: none;
+      background: #1a1410;
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .yt-card:hover { transform: translateY(-4px); border-color: rgba(200,169,110,0.4); }
+    .yt-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1a1410 0%, #0e0b09 100%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .yt-thumb::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 40% 50%, rgba(200,169,110,0.1) 0%, transparent 65%);
+    }
+    .yt-thumb-lines {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(0deg, var(--warm) 0px, var(--warm) 1px, transparent 1px, transparent 40px);
+    }
+    .yt-play {
+      width: 64px; height: 64px;
+      background: rgba(200,169,110,0.15);
+      border: 2px solid rgba(200,169,110,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .yt-card:hover .yt-play { background: rgba(200,169,110,0.25); transform: scale(1.08); }
+    .yt-play svg { width: 24px; height: 24px; fill: var(--warm); margin-left: 4px; }
+    .yt-card-info { padding: 1.4rem 1.6rem; }
+    .yt-channel-badge {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .yt-logo { width: 18px; height: 18px; fill: #FF0000; }
+    .yt-channel-badge span {
+      font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .yt-card-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .yt-cta { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); }
+    .yt-stats-card {
+      background: #1a1410;
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 2px;
+      padding: 2.5rem 2rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .yt-stats-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .yt-feature-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .yt-feature {
+      font-size: 0.88rem; color: #c4b9ae; line-height: 1.5;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(200,169,110,0.08);
+    }
+    .yt-feature:last-child { border-bottom: none; }
+
+    /* ── CONNECT ── */
+    #connect {
+      background: #110e0b;
+      text-align: center;
+      padding: 7rem 3rem;
+    }
+    .connect-inner { max-width: 700px; margin: 0 auto; }
+    .social-grid {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+      margin-top: 3rem;
+    }
+    .social-btn {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(200,169,110,0.25);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { border-color: var(--warm); color: var(--warm); background: rgba(200,169,110,0.06); }
+    .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── PRESS ── */
+    #press {
+      background: var(--dark);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 3rem;
+    }
+    .press-note {
+      background: #1a1410;
+      border: 1px solid rgba(200,169,110,0.15);
+      border-left: 3px solid var(--warm);
+      padding: 1.5rem 2rem;
+      margin-top: 2rem;
+      border-radius: 0 2px 2px 0;
+    }
+    .press-note p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #c4b9ae;
+    }
+    .press-contact {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .contact-card {
+      background: #1a1410;
+      border: 1px solid rgba(200,169,110,0.12);
+      padding: 1.8rem;
+      border-radius: 2px;
+    }
+    .contact-card .contact-role {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.5rem;
+    }
+    .contact-card .contact-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .contact-card a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .contact-card a:hover { color: var(--warm); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0806;
+      text-align: center;
+      padding: 3rem;
+      border-top: 1px solid rgba(200,169,110,0.08);
+    }
+    footer .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    footer p {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px; height: 1px;
+      background: var(--warm);
+      margin: 1rem 0 2rem;
+    }
+    .divider-center { margin-left: auto; margin-right: auto; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .nav-links li:nth-child(n+4) { display: none; }
+      #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      .about-visual { order: -1; }
+      .watch-grid { grid-template-columns: 1fr; }
+      section { padding: 5rem 1.5rem; }
+      #listen, #connect, #press { padding: 5rem 1.5rem; }
+      #watch { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Wes Taylor</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#listen">Listen</a></li>
+      <li><a href="#watch">Watch</a></li>
+      <li><a href="#connect">Connect</a></li>
+      <li><a href="#press">Press</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Singer &middot; Songwriter &middot; Artist</p>
+      <h1 class="hero-name">Wes<br><em>Taylor</em></h1>
+      <p class="hero-sub">Music That Moves</p>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Honest songs,<br>real moments.</h2>
+      <div class="divider"></div>
+      <p>Wes Taylor is a singer-songwriter crafting music rooted in authenticity and emotional honesty. His sound weaves together warm melodies, introspective lyricism, and a timeless singer-songwriter sensibility that draws listeners in and keeps them close.</p>
+      <p>Based in the independent music scene and growing steadily with thousands of monthly Spotify listeners, Wes brings a genuine artistry to everything he creates — whether it's an intimate acoustic moment or a fully produced track.</p>
+      <p>His YouTube channel is a window into his creative world — raw performances, new releases, and the stories behind the songs.</p>
+      <div class="about-links">
+        <a href="https://open.spotify.com/artist/22OBbYtEc6sF6JUfFKIipg" target="_blank" class="btn btn-primary">Listen on Spotify</a>
+        <a href="https://www.youtube.com/@musicwestaylor" target="_blank" class="btn btn-outline">Watch on YouTube</a>
+      </div>
+      <div class="about-stat-row">
+        <div class="stat">
+          <div class="stat-number">2.4K+</div>
+          <div class="stat-label">Monthly Listeners</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Songs in the Soul</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Independent</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-art">
+        <div class="about-art-inner">WT</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTEN -->
+  <section id="listen">
+    <div class="listen-inner">
+      <p class="section-label">Music</p>
+      <h2 class="section-title">Listen</h2>
+      <div class="divider divider-center"></div>
+      <p style="color: #c4b9ae; font-size: 0.95rem; line-height: 1.8; max-width: 520px; margin: 0 auto;">
+        Stream Wes Taylor's latest music — emotional, honest, and always moving. Available now on Spotify and all major platforms.
+      </p>
+      <div class="spotify-card">
+        <div class="spotify-card-inner">
+          <div class="spotify-icon-wrap">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="spotify-icon">
+              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+          </div>
+          <div class="spotify-card-text">
+            <div class="spotify-card-label">Now Streaming</div>
+            <div class="spotify-card-name">Wes Taylor</div>
+            <div class="spotify-card-sub">Available on Spotify · 2.4K Monthly Listeners</div>
+          </div>
+          <a href="https://open.spotify.com/artist/22OBbYtEc6sF6JUfFKIipg" target="_blank" class="spotify-card-btn">Open Spotify</a>
+        </div>
+        <div class="spotify-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section id="watch">
+    <p class="section-label">Videos</p>
+    <h2 class="section-title">Watch</h2>
+    <div class="divider"></div>
+    <div class="yt-main-card">
+      <a href="https://www.youtube.com/@musicwestaylor" target="_blank" class="yt-card">
+        <div class="yt-thumb">
+          <div class="yt-thumb-lines"></div>
+          <div class="yt-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="yt-card-info">
+          <div class="yt-channel-badge">
+            <svg viewBox="0 0 24 24" class="yt-logo"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>@musicwestaylor</span>
+          </div>
+          <div class="yt-card-label">Latest Videos &amp; Releases</div>
+          <div class="yt-cta">Watch on YouTube →</div>
+        </div>
+      </a>
+
+      <div class="yt-stats-card">
+        <div class="yt-stats-title">Subscribe for</div>
+        <div class="yt-feature-list">
+          <div class="yt-feature">🎵 &nbsp; New music releases</div>
+          <div class="yt-feature">🎸 &nbsp; Live performances</div>
+          <div class="yt-feature">🎬 &nbsp; Behind the scenes</div>
+          <div class="yt-feature">🎤 &nbsp; Acoustic sessions</div>
+        </div>
+        <a href="https://www.youtube.com/@musicwestaylor" target="_blank" class="btn btn-outline" style="margin-top: 2rem; display: inline-block;">Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <div class="connect-inner">
+      <p class="section-label">Social</p>
+      <h2 class="section-title">Stay Connected</h2>
+      <div class="divider divider-center"></div>
+      <p style="color: #c4b9ae; font-size: 0.95rem; line-height: 1.8;">
+        Follow Wes for new music, behind-the-scenes moments, and everything in between.
+      </p>
+      <div class="social-grid">
+
+        <a href="https://open.spotify.com/artist/22OBbYtEc6sF6JUfFKIipg" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          Spotify
+        </a>
+
+        <a href="https://www.youtube.com/@musicwestaylor" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          YouTube
+        </a>
+
+        <a href="https://www.instagram.com/westaylormusic" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          Instagram
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section id="press">
+    <p class="section-label">Press & Media</p>
+    <h2 class="section-title">Press Kit</h2>
+    <div class="divider"></div>
+
+    <div class="press-note">
+      <p>Wes Taylor is an emerging independent artist building a devoted audience through honest songwriting and a genuine connection with his listeners. For press inquiries, interviews, bookings, or features, please reach out using the contact information below. High-resolution photos and additional press materials available upon request.</p>
+    </div>
+
+    <div class="press-contact">
+      <div class="contact-card">
+        <div class="contact-role">General Inquiries</div>
+        <div class="contact-name">Wes Taylor</div>
+        <a href="mailto:contact@westaylormusic.com">contact@westaylormusic.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Booking</div>
+        <div class="contact-name">Booking Agent</div>
+        <a href="mailto:booking@westaylormusic.com">booking@westaylormusic.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Management</div>
+        <div class="contact-name">Management</div>
+        <a href="mailto:mgmt@westaylormusic.com">mgmt@westaylormusic.com</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; background: #1a1410; border: 1px solid rgba(200,169,110,0.1); border-radius: 2px;">
+      <p style="font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--warm); margin-bottom: 1rem;">Press Coverage</p>
+      <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.8; font-style: italic;">
+        Wes Taylor is an emerging artist — press coverage section will be updated as features and reviews are published. For advance press material or to arrange coverage, please reach out via the contact details above.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Wes Taylor</div>
+    <p>© 2025 Wes Taylor · All Rights Reserved</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="https://open.spotify.com/artist/22OBbYtEc6sF6JUfFKIipg" target="_blank" style="color: var(--muted); text-decoration: none; margin: 0 0.75rem; transition: color 0.2s;" onmouseover="this.style.color='#c8a96e'" onmouseout="this.style.color=''">Spotify</a>
+      <a href="https://www.youtube.com/@musicwestaylor" target="_blank" style="color: var(--muted); text-decoration: none; margin: 0 0.75rem; transition: color 0.2s;" onmouseover="this.style.color='#c8a96e'" onmouseout="this.style.color=''">YouTube</a>
+      <a href="https://www.instagram.com/westaylormusic" target="_blank" style="color: var(--muted); text-decoration: none; margin: 0 0.75rem; transition: color 0.2s;" onmouseover="this.style.color='#c8a96e'" onmouseout="this.style.color=''">Instagram</a>
+    </p>
+  </footer>
+
+</body>
+</html>
